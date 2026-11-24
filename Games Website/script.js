@@ -460,3 +460,4 @@ if (dinoStage) {
   dinoStage.classList.add("is-idle");
   renderDinoScores();
 }
+

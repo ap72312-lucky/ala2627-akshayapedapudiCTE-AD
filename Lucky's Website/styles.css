@@ -929,20 +929,7 @@ h2 em {
   place-items: center;
   overflow: hidden;
   border-radius: 4px;
-  background: linear-gradient(135deg, #89a9ff, #d6a4ff);
-}
-
-.games-controller {
-  display: grid;
-  width: 150px;
-  height: 150px;
-  place-items: center;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 12px 28px rgba(48, 48, 48, 0.22);
-  font-size: 82px;
-  line-height: 1;
-  transform: rotate(-6deg);
+  background: #0b0c14 url("../Games%20Website/background-new.jpg") center / 150px auto repeat;
 }
 
 .roblox-mark {

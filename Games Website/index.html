@@ -10,6 +10,9 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+  <script src="extra-games.js" defer></script>
+  <script src="idea-games.js" defer></script>
+  <script src="block-blast.js" defer></script>
 </head>
 
 <body>
@@ -20,7 +23,7 @@
     <section aria-labelledby="games-heading">
       <h2 id="games-heading">Games</h2>
       <article class="game-card">
-        <h3>DECA Tetris</h3>
+        <h3>Tetris</h3>
         <button id="music-toggle" type="button" class="small-btn" aria-pressed="false">Play background music</button>
         <iframe id="music-player"
           src="https://www.youtube.com/embed/VCrxWHTCNo8?enablejsapi=1&loop=1&playlist=VCrxWHTCNo8"
@@ -106,8 +109,111 @@
           </div>
         </div>
       </article>
+      <article class="block-blast-game" aria-labelledby="block-blast-title">
+        <div class="extra-game-header">
+          <div><p class="extra-eyebrow">Place and clear</p><h3 id="block-blast-title">Block Blast</h3></div>
+          <span class="game-stat">Score <strong id="block-blast-score">0</strong></span>
+        </div>
+        <p class="block-blast-instructions">Drag a shape onto the grid, or select one and tap a square. Fill a row or column to clear it.</p>
+        <div class="block-blast-board" id="block-blast-board" aria-label="Block Blast game board"></div>
+        <p class="extra-status" id="block-blast-status" aria-live="polite">Pick one of the three shapes below to start.</p>
+        <div class="block-blast-tray" id="block-blast-tray" aria-label="Available block shapes"></div>
+        <div class="extra-game-footer"><span>Clear rows and columns</span><button class="extra-button" id="block-blast-reset" type="button">New game</button></div>
+      </article>
+      <article class="pacman-game" aria-labelledby="pacman-title">
+        <div class="extra-game-header"><div><p class="extra-eyebrow">Classic arcade</p><h3 id="pacman-title">Pac-Man</h3></div><span class="game-stat">Lives <strong id="pacman-lives">3</strong></span></div>
+        <div class="pacman-board" id="pacman-board" aria-label="Pac-Man maze"></div>
+        <p class="extra-status" id="pacman-status" aria-live="polite">Eat every dot. Use the arrows or buttons.</p>
+        <div class="extra-game-footer"><span>Score <strong id="pacman-score">0</strong></span><button class="extra-button" id="pacman-start" type="button">Start</button></div>
+        <div class="d-pad" data-controls="pacman" aria-label="Pac-Man movement controls"><button data-dir="up" aria-label="Move up">▲</button><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div>
+      </article>
+      <article class="snake-game" aria-labelledby="snake-title">
+        <div class="extra-game-header"><div><p class="extra-eyebrow">Keep growing</p><h3 id="snake-title">Snake</h3></div><span class="game-stat">Score <strong id="snake-score">0</strong></span></div>
+        <div class="snake-board" id="snake-board" aria-label="Snake game board"></div>
+        <p class="extra-status" id="snake-status" aria-live="polite">Eat the fruit. Don't hit the walls or yourself.</p>
+        <div class="extra-game-footer"><span>Best <strong id="snake-best">0</strong></span><button class="extra-button" id="snake-start" type="button">Start</button></div>
+        <div class="d-pad" data-controls="snake" aria-label="Snake movement controls"><button data-dir="up" aria-label="Move up">▲</button><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div>
+      </article>
+      <article class="simon-game" aria-labelledby="simon-title">
+        <div class="extra-game-header"><div><p class="extra-eyebrow">Remember the pattern</p><h3 id="simon-title">Simon Says</h3></div><span class="game-stat">Round <strong id="simon-round">0</strong></span></div>
+        <div class="simon-board" id="simon-board" aria-label="Simon Says color buttons">
+          <button class="simon-pad simon-green" data-pad="0" aria-label="Green"></button><button class="simon-pad simon-red" data-pad="1" aria-label="Red"></button><button class="simon-pad simon-yellow" data-pad="2" aria-label="Yellow"></button><button class="simon-pad simon-blue" data-pad="3" aria-label="Blue"></button>
+        </div>
+        <p class="extra-status" id="simon-status" aria-live="polite">Watch the colors, then repeat the pattern.</p>
+        <div class="extra-game-footer"><span>Best <strong id="simon-best">0</strong></span><button class="extra-button" id="simon-start" type="button">Start</button></div>
+      </article>
+      <article class="tic-game" aria-labelledby="tic-title">
+        <div class="extra-game-header"><div><p class="extra-eyebrow">Two players</p><h3 id="tic-title">Tic-Tac-Toe</h3></div><span class="game-stat">X <strong id="tic-x-score">0</strong> · O <strong id="tic-o-score">0</strong></span></div>
+        <div class="tic-board" id="tic-board" aria-label="Tic-Tac-Toe board"></div>
+        <p class="extra-status" id="tic-status" aria-live="polite">X goes first. Take turns!</p>
+        <div class="extra-game-footer"><span>Draws <strong id="tic-draws">0</strong></span><button class="extra-button" id="tic-reset" type="button">New round</button></div>
+      </article>
+      <article class="reaction-game" aria-labelledby="reaction-title">
+        <div class="extra-game-header"><div><p class="extra-eyebrow">Quick reflexes</p><h3 id="reaction-title">Reaction Rush</h3></div><span class="game-stat">Best <strong id="reaction-best">—</strong></span></div>
+        <button class="reaction-pad" id="reaction-pad" type="button" aria-live="polite">Press Start<br>when you're ready</button>
+        <p class="extra-status" id="reaction-status" aria-live="polite">Wait for green, then tap as fast as you can.</p>
+        <div class="extra-game-footer"><span>Last time <strong id="reaction-time">—</strong></span><button class="extra-button" id="reaction-start" type="button">Start</button></div>
+      </article>
+      <article class="idea-game breakout-game" aria-labelledby="breakout-title">
+        <div class="extra-game-header"><div><p class="extra-eyebrow">Brick breaker</p><h3 id="breakout-title">Breakout</h3></div><span class="game-stat">Score <strong id="breakout-score">0</strong></span></div>
+        <canvas class="arcade-canvas" id="breakout-canvas" width="360" height="230" aria-label="Breakout game. Move the paddle with arrow keys or buttons."></canvas>
+        <p class="extra-status" id="breakout-status" aria-live="polite">Keep the ball in play and clear the bricks.</p>
+        <div class="extra-game-footer"><span>Lives <strong id="breakout-lives">3</strong></span><button class="extra-button" id="breakout-start" type="button">Start</button></div>
+        <div class="arcade-controls" data-controls="breakout"><button data-dir="left" type="button" aria-label="Move paddle left">◀</button><button data-dir="right" type="button" aria-label="Move paddle right">▶</button></div>
+      </article>
+      <article class="idea-game minesweeper-game" aria-labelledby="mines-title">
+        <div class="extra-game-header"><div><p class="extra-eyebrow">Logic puzzle</p><h3 id="mines-title">Minesweeper</h3></div><span class="game-stat">Mines <strong id="mines-left">10</strong></span></div>
+        <div class="mines-board" id="mines-board" aria-label="Minesweeper board"></div>
+        <p class="extra-status" id="mines-status" aria-live="polite">Reveal every safe square. Right-click to flag a mine.</p>
+        <div class="extra-game-footer"><span>Flags <strong id="mines-flags">0</strong></span><button class="extra-button secondary-game-button" id="mines-flag-mode" type="button" aria-pressed="false">Flag mode</button><button class="extra-button" id="mines-reset" type="button">New board</button></div>
+      </article>
+      <article class="idea-game word-game" aria-labelledby="word-title">
+        <div class="extra-game-header"><div><p class="extra-eyebrow">Word puzzle</p><h3 id="word-title">Word Scramble</h3></div><span class="game-stat">Score <strong id="word-score">0</strong></span></div>
+        <div class="scramble-letterbox" id="word-scramble" aria-live="polite"></div>
+        <label class="word-label" for="word-answer">Unscramble the word</label>
+        <input id="word-answer" class="word-input" type="text" autocomplete="off" maxlength="12">
+        <div class="extra-game-footer"><span class="word-feedback" id="word-feedback" aria-live="polite">Type your guess and press Check.</span><button class="extra-button" id="word-check" type="button">Check</button></div>
+        <button class="text-game-button" id="word-skip" type="button">Skip this word</button>
+      </article>
+      <article class="idea-game flappy-game" aria-labelledby="flappy-title">
+        <div class="extra-game-header"><div><p class="extra-eyebrow">Tap to fly</p><h3 id="flappy-title">Flappy Flyer</h3></div><span class="game-stat">Score <strong id="flappy-score">0</strong></span></div>
+        <canvas class="arcade-canvas" id="flappy-canvas" width="360" height="230" aria-label="Flappy Flyer. Tap or press Space to flap through the gaps."></canvas>
+        <p class="extra-status" id="flappy-status" aria-live="polite">Tap the game or press Space to flap through the gaps.</p>
+        <div class="extra-game-footer"><span>Best <strong id="flappy-best">0</strong></span><button class="extra-button" id="flappy-start" type="button">Start</button></div>
+      </article>
+      <article class="idea-game trivia-game" aria-labelledby="trivia-title">
+        <div class="extra-game-header"><div><p class="extra-eyebrow">Quick quiz</p><h3 id="trivia-title">Trivia Quiz</h3></div><span class="game-stat">Score <strong id="trivia-score">0</strong></span></div>
+        <p class="trivia-question" id="trivia-question">Press Start for a question!</p>
+        <div class="trivia-options" id="trivia-options"></div>
+        <p class="extra-status" id="trivia-status" aria-live="polite">See how many you can get right.</p>
+        <div class="extra-game-footer"><span>Question <strong id="trivia-progress">0/8</strong></span><button class="extra-button" id="trivia-start" type="button">Start</button></div>
+      </article>
+      <article class="idea-game connect-game" aria-labelledby="connect-title">
+        <div class="extra-game-header"><div><p class="extra-eyebrow">Two players</p><h3 id="connect-title">Connect Four</h3></div><span class="game-stat"><span class="connect-turn">Red</span>'s turn</span></div>
+        <div class="connect-board" id="connect-board" aria-label="Connect Four board"></div>
+        <p class="extra-status" id="connect-status" aria-live="polite">Drop a checker into any column.</p>
+        <div class="extra-game-footer"><span>First to four wins</span><button class="extra-button" id="connect-reset" type="button">New game</button></div>
+      </article>
+      <article class="idea-game pong-game" aria-labelledby="pong-title">
+        <div class="extra-game-header"><div><p class="extra-eyebrow">Arcade duel</p><h3 id="pong-title">Pong</h3></div><span class="game-stat"><strong id="pong-score">0 : 0</strong></span></div>
+        <canvas class="arcade-canvas" id="pong-canvas" width="360" height="230" aria-label="Pong. Player one uses W and S; player two uses Up and Down."></canvas>
+        <p class="extra-status" id="pong-status" aria-live="polite">Play with a friend: W/S vs Up/Down.</p>
+        <div class="extra-game-footer"><span>First to 5</span><button class="extra-button" id="pong-start" type="button">Start</button></div>
+      </article>
+      <article class="idea-game maze-game" aria-labelledby="maze-title">
+        <div class="extra-game-header"><div><p class="extra-eyebrow">Find the exit</p><h3 id="maze-title">Maze Runner</h3></div><span class="game-stat">Steps <strong id="maze-steps">0</strong></span></div>
+        <div class="maze-runner-board" id="maze-runner-board" aria-label="Maze Runner maze"></div>
+        <p class="extra-status" id="maze-status" aria-live="polite">Find the green exit. Use arrows or buttons.</p>
+        <div class="extra-game-footer"><span>Player <strong>●</strong> → Exit <strong>★</strong></span><button class="extra-button" id="maze-reset" type="button">New maze</button></div>
+        <div class="d-pad" data-controls="maze" aria-label="Maze Runner movement controls"><button data-dir="up" type="button" aria-label="Move up">▲</button><button data-dir="left" type="button" aria-label="Move left">◀</button><button data-dir="down" type="button" aria-label="Move down">▼</button><button data-dir="right" type="button" aria-label="Move right">▶</button></div>
+      </article>
     </section>
   </main>
+  <footer class="site-footer">
+    <p>Built by Lucky <span aria-hidden="true">•</span> Games, code, and a little fun <span aria-hidden="true">•</span>
+      Akshaya Pedapudi <span aria-hidden="true">•</span> Last update - 11/24/26</p>
+    </p>
+  </footer>
 </body>
 
 </html>
